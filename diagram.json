@@ -3,32 +3,31 @@
   "author": "Anonymous maker",
   "editor": "wokwi",
   "parts": [
-    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
-    { "type": "wokwi-servo", "id": "servo1", "top": -78.8, "left": 134.4, "attrs": {} },
-    { "type": "wokwi-led", "id": "led1", "top": 34.8, "left": -63.4, "attrs": { "color": "red" } },
-    { "type": "wokwi-hc-sr04", "id": "ultrasonic1", "top": -113.7, "left": -109.7, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 4.84, "attrs": {} },
     {
-      "type": "wokwi-resistor",
-      "id": "r1",
-      "top": 110.4,
-      "left": -77.35,
-      "rotate": 90,
-      "attrs": { "value": "1000" }
-    }
+      "type": "wokwi-stepper-motor",
+      "id": "stepper1",
+      "top": -149.99,
+      "left": -143.57,
+      "attrs": { "size": "17" }
+    },
+    { "type": "wokwi-a4988", "id": "drv1", "top": 81.6, "left": -139.2, "attrs": {} }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
     [ "esp:RX", "$serialMonitor:TX", "", [] ],
-    [ "esp:3V3", "servo1:V+", "red", [ "h-4.61", "v-57.6" ] ],
-    [ "servo1:GND", "esp:GND.2", "black", [ "h-19.2", "v57.6" ] ],
-    [ "servo1:PWM", "esp:23", "green", [ "h-9.6", "v0.2" ] ],
-    [ "ultrasonic1:GND", "esp:GND.1", "black", [ "v0" ] ],
-    [ "ultrasonic1:VCC", "esp:3V3", "red", [ "v0" ] ],
-    [ "ultrasonic1:TRIG", "esp:25", "green", [ "v0" ] ],
-    [ "ultrasonic1:ECHO", "esp:33", "green", [ "v0" ] ],
-    [ "esp:26", "led1:A", "green", [ "h0" ] ],
-    [ "esp:GND.1", "r1:2", "black", [ "h0" ] ],
-    [ "r1:1", "led1:C", "black", [ "h0" ] ]
+    [ "stepper1:B-", "drv1:1B", "green", [ "v0" ] ],
+    [ "drv1:1A", "stepper1:B+", "green", [ "h0" ] ],
+    [ "stepper1:A+", "drv1:2A", "green", [ "v0" ] ],
+    [ "drv1:2B", "stepper1:A-", "green", [ "h0" ] ],
+    [ "drv1:GND.1", "esp:GND.1", "black", [ "v0" ] ],
+    [ "drv1:GND.2", "esp:GND.1", "black", [ "h48.15", "v57.68" ] ],
+    [ "esp:3V3", "drv1:VDD", "red", [ "h-28.65", "v115.12" ] ],
+    [ "drv1:VMOT", "esp:5V", "red", [ "h57.75", "v115.28" ] ],
+    [ "drv1:DIR", "esp:14", "green", [ "h-9.6", "v9.6", "h134.4", "v-28.8" ] ],
+    [ "esp:12", "drv1:STEP", "green", [ "h-9.45", "v28.8", "h-163.2", "v-28.8" ] ],
+    [ "esp:3V3", "drv1:RESET", "red", [ "h-153.45", "v96" ] ],
+    [ "drv1:RESET", "drv1:SLEEP", "red", [ "h-9.6", "v9.6" ] ]
   ],
   "dependencies": {}
 }
