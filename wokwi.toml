@@ -1,0 +1,5 @@
+[wokwi]
+version = 1
+board = "esp32-devkitc-v4"
+# Point to PlatformIO build output (build first with 'pio run')
+firmware = ".pio/build/esp32dev/firmware.elf"

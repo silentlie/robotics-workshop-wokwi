@@ -1,0 +1,26 @@
+# PlatformIO
+.pio/
+
+# Build files
+*.o
+*.elf
+*.bin
+*.hex
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Temp
+*.tmp
+*.swp
+
+# Env
+.env
