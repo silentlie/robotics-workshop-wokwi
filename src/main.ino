@@ -11,14 +11,18 @@ void setup()
 
 void loop()
 {
-    for (int i = 0; i < 4; i++) {
-        digitalWrite(ledPins[i], HIGH);
-        delay(1000);
-        digitalWrite(ledPins[i], LOW);
-    }
-    for (int i = 3; i >= 0; i--) {
-        digitalWrite(ledPins[i], HIGH);
-        delay(1000);
-        digitalWrite(ledPins[i], LOW);
-    }
+    int i = randomPin();
+    digitalWrite(ledPins[i], HIGH);
+    delay(randomTimer());
+    digitalWrite(ledPins[i], LOW);
+    delay(randomTimer());
+}
+
+int randomPin()
+{
+    return random(0, sizeof(ledPins));
+}
+int randomTimer()
+{
+    return random(50, 501);
 }
