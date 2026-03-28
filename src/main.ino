@@ -1,20 +1,24 @@
 #include <Arduino.h>
 
-const int led1Pin = 13;
-const int led2Pin = 14;
+const int ledPins[] = {13, 14, 26, 25};
 void setup()
 {
     Serial.begin(115200);
-    pinMode(led1Pin, OUTPUT);
-    pinMode(led2Pin, OUTPUT);
+    for (int i = 0; i < 4; i++) {
+        pinMode(ledPins[i], OUTPUT);
+    }
 }
 
 void loop()
 {
-    digitalWrite(led1Pin, HIGH);
-    digitalWrite(led2Pin, LOW);
-    delay(1000);
-    digitalWrite(led1Pin, LOW);
-    digitalWrite(led2Pin, HIGH);
-    delay(1000);
+    for (int i = 0; i < 4; i++) {
+        digitalWrite(ledPins[i], HIGH);
+        delay(1000);
+        digitalWrite(ledPins[i], LOW);
+    }
+    for (int i = 3; i >= 0; i--) {
+        digitalWrite(ledPins[i], HIGH);
+        delay(1000);
+        digitalWrite(ledPins[i], LOW);
+    }
 }
