@@ -2,12 +2,14 @@
 
 const int trigPin = 25;
 const int echoPin = 33;
+const int ledPin = 26;
 
 void setup()
 {
     Serial.begin(9600);
     pinMode(trigPin, OUTPUT);
     pinMode(echoPin, INPUT);
+    pinMode(ledPin, OUTPUT);
 }
 
 void loop()
@@ -22,5 +24,10 @@ void loop()
     Serial.print("Distance: ");
     Serial.print(distance);
     Serial.println(" cm");
-    delay(500);
+    if (distance < 100) {
+        digitalWrite(ledPin, HIGH);
+    } else {
+        digitalWrite(ledPin, LOW);
+    }
+    delay(200);
 }
