@@ -1,19 +1,19 @@
 #include <Arduino.h>
 
-const int buttonPin = 13;
-const int ledPin = 14;
+const int potPin = 34;
+int rawValue = 0;
+float voltage = 0.0;
 
 void setup() {
   Serial.begin(9600);
-    pinMode(buttonPin, INPUT_PULLUP);
-    pinMode(ledPin, OUTPUT);
 }
 
 void loop() {
-    int buttonState = digitalRead(buttonPin);
-    if (buttonState == LOW) {
-        digitalWrite(ledPin, HIGH);
-    } else {
-        digitalWrite(ledPin, LOW);
-    }
+  rawValue = analogRead(potPin);
+  voltage = rawValue * (3.3 / 4095.0);
+  Serial.print("Raw Value: ");
+  Serial.print(rawValue);
+  Serial.print(" | Voltage: ");
+  Serial.println(voltage);
+  delay(200);
 }
