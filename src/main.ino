@@ -1,13 +1,18 @@
 #include <Arduino.h>
 
-void setup() {
-  // put your setup code here, to run once:
-  Serial.begin(9600);
-
+const int ledPin = 13;
+void setup()
+{
+    Serial.begin(115200);
+    pinMode(ledPin, OUTPUT);
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
-  Serial.println("Hello, World!");
-  delay(500); // this speeds up the simulation
+void loop()
+{
+    digitalWrite(ledPin, HIGH);
+    Serial.println("LED ON");
+    delay(1000);
+    digitalWrite(ledPin, LOW);
+    Serial.println("LED OFF");
+    delay(1000);
 }
