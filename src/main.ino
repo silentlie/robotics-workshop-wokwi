@@ -13,10 +13,16 @@ void setup()
 
 void loop()
 {
-    myServo.write(0);
-    delay(1500);
-    myServo.write(90);
-    delay(1500);
-    myServo.write(180);
-    delay(1500);
+    for (int angle = 0; angle <= 180; angle++)
+    {
+        myServo.write(angle);
+        delay(15);
+    }
+
+    for (int angle = 180; angle >= 0; angle--)
+    {
+        myServo.write(angle);
+        delay(15);
+    }
+
 }
