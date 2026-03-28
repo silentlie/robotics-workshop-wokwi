@@ -4,14 +4,26 @@
   "editor": "wokwi",
   "parts": [
     { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
-    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -72.8, "left": -64.98, "attrs": {} }
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -72.8, "left": -64.98, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 34.8, "left": -53.8, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 110.4,
+      "left": -67.75,
+      "rotate": 90,
+      "attrs": { "value": "1000" }
+    }
   ],
   "connections": [
     [ "esp:TX", "$serialMonitor:RX", "", [] ],
     [ "esp:RX", "$serialMonitor:TX", "", [] ],
     [ "pir1:VCC", "esp:3V3", "red", [ "v0" ] ],
     [ "pir1:GND", "esp:GND.1", "black", [ "v0" ] ],
-    [ "pir1:OUT", "esp:34", "green", [ "v0" ] ]
+    [ "pir1:OUT", "esp:34", "green", [ "v0" ] ],
+    [ "esp:GND.1", "r1:2", "black", [ "h0" ] ],
+    [ "led1:C", "r1:1", "black", [ "v0" ] ],
+    [ "led1:A", "esp:25", "green", [ "v0" ] ]
   ],
   "dependencies": {}
 }
