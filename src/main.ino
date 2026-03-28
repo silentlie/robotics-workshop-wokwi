@@ -1,24 +1,26 @@
 #include <Arduino.h>
 
-const int pirPin = 34;
-const int ledPin = 25;
+const int trigPin = 25;
+const int echoPin = 33;
 
 void setup()
 {
     Serial.begin(9600);
-    pinMode(pirPin, INPUT);
-    pinMode(ledPin, OUTPUT);
+    pinMode(trigPin, OUTPUT);
+    pinMode(echoPin, INPUT);
 }
 
 void loop()
 {
-    int motionState = digitalRead(pirPin);
-    if (motionState == HIGH) {
-        Serial.println("Motion detected!");
-        digitalWrite(ledPin, HIGH);
-    } else {
-        Serial.println("No motion.");
-        digitalWrite(ledPin, LOW);
-    }
+    digitalWrite(trigPin, LOW);
+    delayMicroseconds(2);
+    digitalWrite(trigPin, HIGH);
+    delayMicroseconds(10);
+    digitalWrite(trigPin, LOW);
+    long duration = pulseIn(echoPin, HIGH);
+    long distance = duration * 0.034 / 2;
+    Serial.print("Distance: ");
+    Serial.print(distance);
+    Serial.println(" cm");
     delay(500);
 }
