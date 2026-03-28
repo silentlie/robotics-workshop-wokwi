@@ -1,27 +1,20 @@
 #include <Arduino.h>
 
-const int potPin = 34;
-const int ledPin = 12;
+const int pirPin = 34;
 
 void setup()
 {
     Serial.begin(9600);
-    pinMode(potPin, INPUT);
-    pinMode(ledPin, OUTPUT);
+    pinMode(pirPin, INPUT);
 }
 
 void loop()
 {
-    int rawValue = analogRead(potPin);
-    float voltage = rawValue * (3.3 / 4095.0);
-    Serial.print("Raw Value: ");
-    Serial.print(rawValue);
-    Serial.print(" | Voltage: ");
-    Serial.print(voltage);
-    Serial.print(" V | ");
-    int brightness = map(rawValue, 0, 4095, 0, 255);
-    Serial.print("Brightness: ");
-    Serial.println(brightness);
-    analogWrite(ledPin, brightness);
-    delay(100);
+    int motionState = digitalRead(pirPin);
+    if (motionState == HIGH) {
+        Serial.println("Motion detected!");
+    } else {
+        Serial.println("No motion.");
+    }
+    delay(500);
 }
