@@ -12,9 +12,9 @@ void setup()
 void loop()
 {
     digitalWrite(led1Pin, HIGH);
-    digitalWrite(led2Pin, HIGH);
+    digitalWrite(led2Pin, LOW);
     delay(1000);
     digitalWrite(led1Pin, LOW);
-    digitalWrite(led2Pin, LOW);
+    digitalWrite(led2Pin, HIGH);
     delay(1000);
 }
