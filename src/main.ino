@@ -1,13 +1,16 @@
 #include <Arduino.h>
 
-void setup() {
-  // put your setup code here, to run once:
-  Serial.begin(9600);
+const int buttonPin = 14;
 
+void setup() {
+  Serial.begin(9600);
+    pinMode(buttonPin, INPUT_PULLUP);
 }
 
 void loop() {
-  // put your main code here, to run repeatedly:
-  Serial.println("Hello, World!");
-  delay(500); // this speeds up the simulation
+    int buttonState = digitalRead(buttonPin);
+    if (buttonState == LOW) {
+        Serial.println("Button Pressed");
+        delay(200);
+    }
 }
